@@ -52,7 +52,7 @@ export default function SearchPage() {
     setInputValue(value);
     clearTimeout(debounceTimer.current);
     debounceTimer.current = setTimeout(() => {
-      submit({q: value}, {method: 'get', action: '/search'});
+      void submit({q: value}, {method: 'get', action: '/search'});
     }, 300);
   };
 

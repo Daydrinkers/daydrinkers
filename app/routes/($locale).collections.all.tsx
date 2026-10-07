@@ -131,7 +131,7 @@ export default function Collection() {
               value={currentSort}
               options={SORT_OPTIONS}
               onChange={(val) =>
-                navigate(buildFilterUrl(searchParams, 'sort', val))
+                void navigate(buildFilterUrl(searchParams, 'sort', val))
               }
             />
           </div>

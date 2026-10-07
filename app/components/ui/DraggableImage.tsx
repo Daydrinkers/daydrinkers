@@ -45,6 +45,7 @@ export default function DraggableImage({
 
   return (
     <div
+      role="presentation"
       className={className}
       style={{
         ...style,

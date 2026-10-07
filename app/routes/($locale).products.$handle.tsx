@@ -174,8 +174,10 @@ function ProductGallery({
       {/* Lightbox */}
       {lightboxOpen && displayImages.length > 0 && (
         <div
+          role="presentation"
           className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center"
           onClick={() => setLightboxOpen(false)}
+          onKeyDown={(e) => { if (e.key === 'Escape') setLightboxOpen(false); }}
         >
           <button
             onClick={() => setLightboxOpen(false)}
@@ -194,12 +196,17 @@ function ProductGallery({
           >
             <ArrowLeftIcon size={32} />
           </button>
-          <img
-            src={displayImages[lightboxIdx]?.url}
-            alt={displayImages[lightboxIdx]?.altText || title}
-            className="max-h-[80vh] max-w-[80vw] rounded-[32px] object-contain"
+          <div
+            role="presentation"
             onClick={(e) => e.stopPropagation()}
-          />
+            onKeyDown={(e) => e.stopPropagation()}
+          >
+            <img
+              src={displayImages[lightboxIdx]?.url}
+              alt={displayImages[lightboxIdx]?.altText || title}
+              className="max-h-[80vh] max-w-[80vw] rounded-[32px] object-contain"
+            />
+          </div>
           <button
             onClick={(e) => {
               e.stopPropagation();
