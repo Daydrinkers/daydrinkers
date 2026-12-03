@@ -9,60 +9,43 @@ type SeasonalMenuItem = {
   tag?: string;
 };
 
-// Shared fall seasonal items — offered at both Greenville and Seneca.
+// Shared winter seasonal items — offered at both Greenville and Seneca.
 const sharedItems: SeasonalMenuItem[] = [
   {
-    name: 'Apple turnover',
+    name: 'Apple cream cheese danish',
     price: '$3.15',
-    image: '/menu-images/shared/fall-26/apple-turnover.png',
+    image: '/menu-images/shared/winter-26/apple-cream-cheese-danish.png',
+  },
+  {
+    name: 'Bacon brie roll',
+    price: '$3.15',
+    image: '/menu-images/shared/winter-26/bacon-brie-roll.png',
+  },
+  {
+    name: 'Cranberry orange scone',
+    price: '$3.15',
+    image: '/menu-images/shared/winter-26/cranberry-orange-scone.png',
+  },
+  {
+    name: 'Gingerbread muffin',
+    price: '$3.15',
+    image: '/menu-images/shared/winter-26/gingerbread-muffin.png',
   },
 ];
 
 const seasonalItems: Record<Location, SeasonalMenuItem[]> = {
-  greenville: [
-    ...sharedItems,
-    {
-      name: 'Banana streusel muffin GF',
-      price: '$3.15',
-      image: '/menu-images/gvl/fall-26/banana-streusel-muffin-gf.png',
-    },
-    {
-      name: 'Brie cranberry apple tart',
-      price: '$3.15',
-      image: '/menu-images/gvl/fall-26/brie-cranberry-apple-tart.png',
-    },
-    {
-      name: 'Chocolate pistachio twist',
-      price: '$3.15',
-      image: '/menu-images/gvl/fall-26/chocolate-pistachio-twist.png',
-    },
-    {
-      name: 'Monkey bread bites',
-      price: '$3.15',
-      image: '/menu-images/gvl/fall-26/monkey-bread-bites.png',
-    },
-    {
-      name: 'Pancetta gouda scone',
-      price: '$3.15',
-      image: '/menu-images/gvl/fall-26/pancetta-gouda-scone.png',
-    },
-  ],
+  greenville: [...sharedItems],
   seneca: [
     ...sharedItems,
     {
-      name: 'Bacon gouda scone',
+      name: 'GF sweet potato loaf',
       price: '$3.15',
-      image: '/menu-images/seneca/fall-26/bacon-gouda-scone.png',
-    },
-    {
-      name: 'Brown sugar cinnamon poptart',
-      price: '$3.15',
-      image: '/menu-images/seneca/fall-26/brown-sugar-cinnamon-poptart.png',
+      image: '/menu-images/seneca/winter-26/gf-sweet-potato-load.png',
     },
     {
       name: 'Oatmeal creampie',
       price: '$3.15',
-      image: '/menu-images/seneca/fall-26/oatmeal-creampie.png',
+      image: '/menu-images/seneca/winter-26/oatmeal-creampie.png',
     },
   ],
 };
