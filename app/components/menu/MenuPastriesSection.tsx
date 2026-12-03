@@ -1,4 +1,5 @@
 import type {Location} from './LocationToggle';
+import ScallopBorder from '~/components/ui/ScallopBorder';
 import {MenuItemCard} from './shared';
 
 type PastryItem = {name: string; price: string; image: string; tag?: string};
@@ -32,24 +33,31 @@ export default function MenuPastriesSection({location}: {location: Location}) {
   const items = pastryItems[location];
 
   return (
-    <section className="bg-[#f0f2ea] px-6 md:px-16 max-w-screen-xl mx-auto py-16 md:py-24">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-semibold text-black">Year-Round Goodies</h2>
-        <p className="text-base text-black mt-2">
-          Baked fresh and made to disappear.
-        </p>
+    <>
+      <div className="bg-[#f0f2ea] rotate-180">
+        <ScallopBorder color="#e4ceb4" />
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-12">
-        {items.map((item, i) => (
-          <MenuItemCard
-            key={i}
-            name={item.name}
-            price={item.price}
-            image={item.image}
-            tag={item.tag}
-          />
-        ))}
+
+      <div className="bg-[#e4ceb4] rounded-b-[32px] ">
+        <section className="px-6 md:px-16 max-w-screen-xl mx-auto py-16 md:py-24">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-semibold text-black">
+              Year-Round Goodies
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {items.map((item, i) => (
+              <MenuItemCard
+                key={i}
+                name={item.name}
+                price={item.price}
+                image={item.image}
+                tag={item.tag}
+              />
+            ))}
+          </div>
+        </section>
       </div>
-    </section>
+    </>
   );
 }
