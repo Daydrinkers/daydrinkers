@@ -25,9 +25,9 @@ export default function LocationCardsSection() {
   return (
     <section className="bg-[#f0f2ea] py-16 md:py-24">
       <div className="max-w-screen-xl mx-auto px-6 md:px-8 flex flex-col gap-16 md:gap-28">
-        {locations.map((location, i) => (
+        {locations.map((location) => (
           <div
-            key={i}
+            key={location.name}
             className={`flex flex-col ${
               location.reversed ? 'md:flex-row-reverse' : 'md:flex-row'
             } items-center gap-8 md:gap-16`}

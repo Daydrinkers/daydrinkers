@@ -209,7 +209,7 @@ export function ErrorBoundary() {
     errorMessage = error.message;
   }
 
-  console.log(errorMessage);
+  console.warn(errorMessage);
 
   return (
     <div className="route-error w-full min-h-screen flex flex-col justify-center items-center gap-4">

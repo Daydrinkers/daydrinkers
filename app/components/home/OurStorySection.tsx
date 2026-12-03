@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import ScallopBorder from '~/components/ui/ScallopBorder';
 
 const TEXT =
-  'We didn\'t just want to open coffee shops. We wanted to give people a reason to slow down and show up for each other. At the heart of it, we just wanted a place where people felt seen. The coffee\'s just the excuse…a ridiculously delicious excuse.';
+  "We didn't just want to open coffee shops. We wanted to give people a reason to slow down and show up for each other. At the heart of it, we just wanted a place where people felt seen. The coffee's just the excuse…a ridiculously delicious excuse.";
 
 export default function OurStorySection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -40,7 +40,7 @@ export default function OurStorySection() {
         <p className="text-2xl md:text-5xl font-semibold max-w-[904px] leading-tight">
           {TEXT.split('').map((char, i) => (
             <span
-              key={i}
+              key={`${char}-${i}`}
               style={{
                 color:
                   i < revealedCount

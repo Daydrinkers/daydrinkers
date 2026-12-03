@@ -218,9 +218,9 @@ function ProductGallery({
             <ArrowRightIcon size={32} />
           </button>
           <div className="absolute bottom-6 flex gap-2">
-            {displayImages.map((_, i) => (
+            {displayImages.map((image, i) => (
               <button
-                key={i}
+                key={image.url}
                 onClick={(e) => {
                   e.stopPropagation();
                   setLightboxIdx(i);

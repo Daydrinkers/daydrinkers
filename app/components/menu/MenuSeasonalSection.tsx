@@ -63,9 +63,9 @@ export default function MenuSeasonalSection({location}: {location: Location}) {
         </p>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-12">
-        {items.map((item, i) => (
+        {items.map((item) => (
           <MenuItemCard
-            key={i}
+            key={item.name}
             name={item.name}
             price={item.price}
             image={item.image}

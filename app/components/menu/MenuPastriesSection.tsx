@@ -1,5 +1,5 @@
-import type {Location} from './LocationToggle';
 import ScallopBorder from '~/components/ui/ScallopBorder';
+import type {Location} from './LocationToggle';
 import {MenuItemCard} from './shared';
 
 type PastryItem = {name: string; price: string; image: string; tag?: string};
@@ -46,9 +46,9 @@ export default function MenuPastriesSection({location}: {location: Location}) {
             </h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-            {items.map((item, i) => (
+            {items.map((item) => (
               <MenuItemCard
-                key={i}
+                key={item.name}
                 name={item.name}
                 price={item.price}
                 image={item.image}

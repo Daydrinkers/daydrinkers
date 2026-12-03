@@ -62,21 +62,21 @@ export default function MenuCollageSection() {
       <div className="max-w-screen-xl mx-auto">
         {/* Mobile: 4 images → text → 4 images */}
         <div className="md:hidden grid grid-cols-2 gap-x-8 gap-y-10 items-center">
-          {images.slice(0, 4).map((img, i) => (
-            <CollageImage key={i} src={img.src} rotate={img.rotate} />
+          {images.slice(0, 4).map((img) => (
+            <CollageImage key={img.src} src={img.src} rotate={img.rotate} />
           ))}
           <div className="col-span-2 py-4">
             <TextBlock />
           </div>
-          {images.slice(4, 8).map((img, i) => (
-            <CollageImage key={i + 4} src={img.src} rotate={img.rotate} />
+          {images.slice(4, 8).map((img) => (
+            <CollageImage key={img.src} src={img.src} rotate={img.rotate} />
           ))}
         </div>
 
         {/* Desktop: original 5-column collage layout */}
         <div className="hidden md:grid md:grid-cols-5 gap-x-8 gap-y-16 items-center">
-          {images.slice(0, 5).map((img, i) => (
-            <CollageImage key={i} src={img.src} rotate={img.rotate} />
+          {images.slice(0, 5).map((img) => (
+            <CollageImage key={img.src} src={img.src} rotate={img.rotate} />
           ))}
           <CollageImage src={images[5].src} rotate={images[5].rotate} />
           <div className="col-span-3 row-span-2 flex flex-col gap-5 px-8">
@@ -85,8 +85,8 @@ export default function MenuCollageSection() {
           <CollageImage src={images[6].src} rotate={images[6].rotate} />
           <CollageImage src={images[7].src} rotate={images[7].rotate} />
           <CollageImage src={images[8].src} rotate={images[8].rotate} />
-          {images.slice(9).map((img, i) => (
-            <CollageImage key={i + 9} src={img.src} rotate={img.rotate} />
+          {images.slice(9).map((img) => (
+            <CollageImage key={img.src} src={img.src} rotate={img.rotate} />
           ))}
         </div>
       </div>
