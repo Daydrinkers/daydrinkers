@@ -332,6 +332,7 @@ export default function Product() {
                 productOptions={productOptions}
                 selectedVariant={selectedVariant}
                 storeDomain={storeDomain}
+                productHandle={product.handle}
               />
             </div>
           </div>

@@ -9,18 +9,23 @@ import {MinusIcon, PlusIcon} from '@phosphor-icons/react';
 import {AddToCartButton} from './AddToCartButton';
 import type {ProductFragment} from 'storefrontapi.generated';
 
+const COOKIE_PRODUCT_HANDLE = 'christmas-cookie-mix-match-box-pre-order';
+
 export function ProductForm({
   productOptions,
   selectedVariant,
   storeDomain,
+  productHandle,
 }: {
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
   storeDomain: string;
+  productHandle?: string;
 }) {
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [toastVisible, setToastVisible] = useState(false);
+  const [cookieSelection, setCookieSelection] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -176,8 +181,31 @@ export function ProductForm({
         </div>
       </div>
 
+      {productHandle === COOKIE_PRODUCT_HANDLE && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="cookie-selection" className="text-sm font-medium text-black">
+            Which cookies would you like?*
+          </label>
+          <textarea
+            id="cookie-selection"
+            required
+            value={cookieSelection}
+            onChange={(e) => setCookieSelection(e.target.value)}
+            rows={3}
+            className="w-full border-2 border-black rounded-2xl px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-black/20"
+          />
+          <p className="text-sm text-black/60">
+            Required. List each cookie and how many, totaling 6 for a Half Dozen or 12 for a Dozen.
+          </p>
+        </div>
+      )}
+
       <AddToCartButton
-        disabled={!selectedVariant || !available}
+        disabled={
+          !selectedVariant ||
+          !available ||
+          (productHandle === COOKIE_PRODUCT_HANDLE && !cookieSelection.trim())
+        }
         onClick={showToast}
         lines={
           selectedVariant
@@ -186,6 +214,10 @@ export function ProductForm({
                   merchandiseId: selectedVariant.id,
                   quantity,
                   selectedVariant,
+                  attributes:
+                    productHandle === COOKIE_PRODUCT_HANDLE && cookieSelection.trim()
+                      ? [{key: 'Cookie selection', value: cookieSelection.trim()}]
+                      : [],
                 },
               ]
             : []
