@@ -183,7 +183,7 @@ export function ProductForm({
 
       {productHandle === COOKIE_PRODUCT_HANDLE && (
         <div className="flex flex-col gap-2">
-          <label htmlFor="cookie-selection" className="text-sm font-medium text-black">
+          <label htmlFor="cookie-selection" className="text-sm text-black/60">
             Which cookies would you like?*
           </label>
           <textarea
@@ -192,10 +192,11 @@ export function ProductForm({
             value={cookieSelection}
             onChange={(e) => setCookieSelection(e.target.value)}
             rows={3}
-            className="w-full border-2 border-black rounded-2xl px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-black/20"
+            className="w-full bg-white border-2 border-black rounded-2xl px-4 py-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-black/20"
           />
-          <p className="text-sm text-black/60">
-            Required. List each cookie and how many, totaling 6 for a Half Dozen or 12 for a Dozen.
+          <p className="text-xs text-black/60 italic">
+            Required. List each cookie and how many, totaling 6 for a Half Dozen
+            or 12 for a Dozen.
           </p>
         </div>
       )}
@@ -215,8 +216,14 @@ export function ProductForm({
                   quantity,
                   selectedVariant,
                   attributes:
-                    productHandle === COOKIE_PRODUCT_HANDLE && cookieSelection.trim()
-                      ? [{key: 'Cookie selection', value: cookieSelection.trim()}]
+                    productHandle === COOKIE_PRODUCT_HANDLE &&
+                    cookieSelection.trim()
+                      ? [
+                          {
+                            key: 'Cookie selection',
+                            value: cookieSelection.trim(),
+                          },
+                        ]
                       : [],
                 },
               ]
